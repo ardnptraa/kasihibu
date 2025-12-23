@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat untuk Ibu ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 🌸 BODY */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #ffb6c1, #ffe4e1);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #000;
+}
+
+/* 🌟 Soft Glow Background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle,
+        rgba(255,255,255,0.2),
+        rgba(255,182,193,0.35),
+        rgba(255,105,180,0.45));
+    z-index: -1;
+    animation: glowMove 6s infinite alternate;
+}
+
+@keyframes glowMove {
+    from { filter: blur(30px); }
+    to   { filter: blur(50px); }
+}
+
+/* 🌸 Bunga Jatuh */
+.flower {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* 💌 AMPLOP */
+.envelope {
+    position: relative;
+    width: 260px;
+    height: 180px;
+    cursor: pointer;
+    perspective: 800px;
+    z-index: 5;
+}
+
+.envelope-body {
+    background: rgba(255,255,255,0.35);
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.envelope-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: rgba(255,255,255,0.6);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top;
+    transition: transform 1s ease;
+}
+
+/* 🚀 AMPLOP TERBUKA */
+.envelope.open .envelope-top {
+    transform: rotateX(-160deg);
+}
+
+/* ✨ GETAR */
+@keyframes wiggle {
+    0% { transform: rotate(0); }
+    25% { transform: rotate(1deg); }
+    50% { transform: rotate(-1deg); }
+    75% { transform: rotate(1deg); }
+    100% { transform: rotate(0); }
+}
+
+.envelope.wiggle {
+    animation: wiggle 0.4s ease;
+}
+
+/* 💖 SURAT */
+.letter {
+    display: none;
+    background: rgba(255,255,255,0.4);
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    animation: fadeIn 1.5s ease;
+    z-index: 5;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* 🕯️ LILIN */
+.candle {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 60px;
+    background: #fff;
+    border-radius: 5px;
+    display: none;
+    z-index: 4;
+}
+
+.flame {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    width: 20px;
+    height: 25px;
+    background: radial-gradient(circle, #ffd700 30%, #ff8c00 60%);
+    border-radius: 50%;
+    transform: translateX(-50%);
+    animation: flicker 0.15s infinite alternate;
+    box-shadow: 0 0 25px rgba(255,200,0,0.8);
+}
+
+@keyframes flicker {
+    from { transform: translateX(-50%) scale(1); }
+    to   { transform: translateX(-50%) scale(1.1); }
+}
+
+/* 💖 LOVE */
+.glow-heart {
+    position: fixed;
+    top: 30px;
+    font-size: 40px;
+    animation: glow 2s infinite alternate;
+    z-index: 3;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4f79; }
+    to   { text-shadow: 0 0 30px #ff9aa2; }
+}
+
+#heart-follow {
+    position: fixed;
+    font-size: 35px;
+    pointer-events: none;
+    z-index: 3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 MUSIK -->
+<audio id="bgm" loop>
+    <source src="Kasih Ibu (Cover by Angel Manek).mp3" type="audio/mpeg">
+</audio>
+
+<!-- 💌 AMPLOP -->
+<div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="envelope-top"></div>
+    <div class="envelope-body">
+        <h1>💌</h1>
+        <p>Klik untuk membuka surat</p>
+    </div>
+</div>
+
+<!-- 💖 SURAT -->
+<div class="letter" id="letter">
+    <h2>Selamat Hari Ibu 🌹</h2><br>
+    <p>
+        Ibu,<br>
+        Terima kasih atas cinta tanpa syarat<br>
+        Doa yang tak pernah lelah dan kasih sayang yang selalu menjadi rumah<br><br>
+        Terima kasih untuk setiap pelukan dan cinta yang selalu utuh<br><br>
+        Dalam lelahmu, aku belajar kuat<br>
+        Dalam sabarmu, aku belajar ikhlas<br><br>
+        💖 Aku bangga menjadi anakmu 💖<br>
+        💖 Aku sayang Ibu, selamanya 💖
+    </p>
+</div>
+
+<!-- 🕯️ LILIN -->
+<div class="candle" id="candle">
+    <div class="flame"></div>
+</div>
+
+<!-- 💖 LOVE -->
+<div class="glow-heart" style="left:30px;">❤️</div>
+<div class="glow-heart" style="right:30px;">❤️</div>
+<div class="glow-heart" id="heart-follow">❤️</div>
+
+<script>
+/* 💌 OPEN LETTER */
+function openLetter() {
+    const envelope = document.getElementById("envelope");
+    const letter = document.getElementById("letter");
+    const candle = document.getElementById("candle");
+    const music = document.getElementById("bgm");
+
+    envelope.classList.add("wiggle");
+
+    setTimeout(() => {
+        envelope.classList.add("open");
+        music.play().catch(()=>{});
+    }, 300);
+
+    setTimeout(() => {
+        envelope.style.display = "none";
+        letter.style.display = "block";
+        candle.style.display = "block";
+    }, 1300);
+}
+
+/* 🌸 FLOWERS */
+function createFlower() {
+    const flower = document.createElement("div");
+    flower.className = "flower";
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (4 + Math.random() * 5) + "s";
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 9000);
+}
+setInterval(createFlower, 400);
+
+/* 💖 HEART FOLLOW */
+document.addEventListener("mousemove", e => {
+    const heart = document.getElementById("heart-follow");
+    if (heart) {
+        heart.style.left = e.pageX + 10 + "px";
+        heart.style.top  = e.pageY + 10 + "px";
+    }
+});
+</script>
+
+</body>
+</html>
